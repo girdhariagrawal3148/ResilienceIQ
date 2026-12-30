@@ -2,7 +2,7 @@
 
 ## Sign in
 
-Follow [MongoDB setup](MONGODB.md) before first use. Start the local service with Start.bat or Start.command. Opening ResilienceIQ.html directly shows launch instructions only. The authenticated website has no sample workspace, practice route, generated runs or example business records.
+Follow [MongoDB setup](MONGODB.md) before first use. Start the local service with Start.bat. Opening ResilienceIQ.html directly shows launch instructions only. The authenticated website has no sample workspace, practice route, generated runs or example business records.
 
 Use a private client ID and a unique password of at least 12 characters. The administrator approves new accounts in **Client management**. The administrator can create accounts, reset a local password, remove access and see aggregate activity. Clients make their own decisions. Keep account files private.
 

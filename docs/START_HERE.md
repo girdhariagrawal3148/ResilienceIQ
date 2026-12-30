@@ -6,7 +6,7 @@ Imagine you run a factory. A supplier says the chips will arrive a week late. Yo
 
 ## First run · about two minutes
 
-[Open the practice order](http://127.0.0.1:8766/#guide). If the page is unavailable, double-click **Start.bat** on Windows or **Start.command** on macOS and leave the console open. See [Windows setup](../WINDOWS.txt) for first-time installation. Practice needs no password. You play all three people. Each exercise starts with a clean copy of the order.
+[Open the practice order](http://127.0.0.1:8766/#guide). If the page is unavailable, double-click **Start.bat** and leave the console open. See [Windows setup](../WINDOWS.txt) for first-time installation. Practice needs no password. You play all three people. Each exercise starts with a clean copy of the order.
 
 | Click | What just happened |
 | --- | --- |
@@ -30,7 +30,7 @@ One more experiment — use **Start over** and change “7 days” to “1 day�
 
 ## When you are ready for the saved workspace
 
-Choose **Exit guide**. On Windows, open the project folder in File Explorer and then open `.runtime`. On Mac, open the project folder in Finder, press **Command + Shift + G** and enter `.runtime`. Use the matching private password file below. Keep passwords on your computer. Practice results never appear in the saved workspace.
+Choose **Exit guide**. On Windows, open the project folder in File Explorer and then open `.runtime`. Use the matching private password file below. Keep passwords on your computer. Practice results never appear in the saved workspace.
 
 | Role and sign-in ID | Password file | What to do |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ Use the saved workspace. Both orders need 100 units by Saturday 19 December 2026
 
 1. As **Client**, select **Import orders → Preview two orders on one line**. Check the reserved days and select **Import 2 orders**. Preview alone leaves the workspace unchanged. If the orders already exist, skip this step.
 2. As **Client**, refresh. Select **New signal**, paste `PO-9011 delayed by 7 days` and choose **Analyse signal**. The schedule shows the second reservation with no forecast yet.
-3. Repeat with `PO-9012 delayed by 7 days`. In **Line 11 · Shared production schedule**, select the other PO to switch orders. You can also press Command+K or Ctrl+K and search by PO.
+3. Repeat with `PO-9012 delayed by 7 days`. In **Line 11 · Shared production schedule**, select the other PO to switch orders. You can also press Ctrl+K and search by PO.
 4. Request the recommended plan on each order. Approve each separately as **Client**. As **Client**, run the local worker on both.
 5. As **Client**, choose **Client delivery** for each job. Use 100 units on 19 December 2026 for both. Give each receipt a different reference, for example `LINE11-A` and `LINE11-B`. Check **Memory** for two results.
 

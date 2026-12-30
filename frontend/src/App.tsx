@@ -23,7 +23,7 @@ export function App(){
   if(!connected)return <div className="login"><section className="panel pad">
     <div className="brand"><b>R</b> ResilienceIQ</div>
     <h1>Open your authenticated workspace</h1>
-    <p>Start the local service with Start.bat or Start.command. Sign in there to access Orchestrator.</p>
+    <p>Double-click Start.bat to start the local service. Sign in there to access Orchestrator.</p>
     <p>This standalone file has no access to client records.</p>
   </section></div>;
   return <SignIn>{session=><Dashboard session={session}/>}</SignIn>;
@@ -43,7 +43,7 @@ export function Dashboard({session}:{session:Session}){
   useEffect(()=>{if(title)dialog.current?.showModal()},[title]);
   useEffect(()=>{
     function shortcut(e:KeyboardEvent){
-      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();modal("Search workspace")}
+      if(e.ctrlKey&&e.key.toLowerCase()==="k"){e.preventDefault();modal("Search workspace")}
       if(e.key==="Escape")toggle(false);
       if(e.target instanceof HTMLElement && e.target.closest("input,textarea,select,dialog"))return;
       if(e.key==="?")modal("Keyboard shortcuts");
@@ -99,7 +99,7 @@ export function Dashboard({session}:{session:Session}){
         >
           <Search size={16} />
           <span>Search</span>
-          <kbd>⌘ K</kbd>
+          <kbd>Ctrl + K</kbd>
         </button>
         <div className="scope" title={admin ? "Administration" : "Operations"}>
           <FolderOpen />
@@ -144,7 +144,7 @@ export function Dashboard({session}:{session:Session}){
           onKeyDown={e=>{if(e.key==="Enter"&&matches.length)go(matches[0].n)}}/>
         {matches.map(p=><button className="plain" key={p.n} onClick={()=>go(p.n)}><p.Icon/>{p.name}</button>)}
         {!matches.length&&<p>No matching pages.</p>}
-      </div>:<p>Ctrl or ⌘ + K opens search. Alt + a page number opens that page. Press Escape to close.</p>}
+      </div>:<p>Ctrl + K opens search. Alt + a page number opens that page. Press Escape to close.</p>}
     </dialog>
   </div>
 }

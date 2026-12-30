@@ -6,18 +6,16 @@ Connect operational records and UiPath logs, trace delays through business depen
 
 **Windows** — Run Start.bat from the extracted project directory. See [Windows setup](WINDOWS.txt). Use Check.bat for the build and tests.
 
-**macOS** — Run Start.command and use the local address it prints. Leave the terminal open while using the app.
-
 Sign in as a client, open **Connection** and enter read-only credentials. In **Log tracking**, choose the folder and process, then start tracking. Open **Business resilience** for dependencies and recovery. Use **Process monitor** for the overview and **Action center** for client decisions. An optional Gemini key enables requested explanations. See [setup, data handling and prediction limits](docs/monitor.md).
 
-## Install elsewhere
+## Manual setup on Windows
 
 The compiled HTML is included. Use CPython 3.15 in the project folder.
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.txt
-.venv/bin/python -m uvicorn backend.api:factory --factory --host 127.0.0.1 --port 8766
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn backend.api:factory --factory --host 127.0.0.1 --port 8766 --no-access-log
 ```
 
 Open http://127.0.0.1:8766/ and use a single server process per database. Stop with Ctrl+C. Keep account files, operational metadata, documents, tokens and runtime databases private and out of source control.

@@ -1,6 +1,6 @@
 # Verification record · 14 December 2026
 
-From the root run `.venv/bin/python -m scripts.contracts` to refresh schemas and `./scripts/check.sh` for launcher syntax, the TypeScript build, backend tests and Node tests.
+From the project root in PowerShell, run `.\.venv\Scripts\python.exe -m scripts.contracts` to refresh schemas and `.\Check.bat` for the TypeScript build, backend tests and Node tests.
 
 | Check | Measured result |
 | --- | --- |

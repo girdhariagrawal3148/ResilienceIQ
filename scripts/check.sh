@@ -6,6 +6,5 @@ if [ -z "${RIQ_PYTHON:-}" ] && [ -x .venv/Scripts/python.exe ]; then
 else
   export RIQ_PYTHON="${RIQ_PYTHON:-$PWD/.venv/bin/python}"
 fi
-bash -n Start.command
 (cd frontend && npm run build)
 "$RIQ_PYTHON" -m scripts.verify

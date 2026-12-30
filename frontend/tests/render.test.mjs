@@ -21,8 +21,10 @@ test("Initial dashboard markup and standalone script", async () => {
   );
   const markup = renderToStaticMarkup(createElement(mod.exports.App));
   assert.match(markup,/Open your authenticated workspace/);
+  assert.match(markup,/Double-click Start\.bat to start the local service/);
   assert.doesNotMatch(markup, /Process monitor|Continue with Google|Create new account/);
   const html = fs.readFileSync("../ResilienceIQ.html", "utf8");
+  assert.match(html,/Ctrl \+ K opens search/);
   assert.doesNotMatch(html,/PO-4821|Meridian Works|Aster Circuits|Invoice posting|Hotel booking|riq-practice|Run accelerated demo|Synthetic sandbox|synthetic data|Guided practice|sandbox-logs/);
   assert.equal(html.split("</script>").length, 2);
   assert.doesNotMatch(html, /<script src|<link href/);

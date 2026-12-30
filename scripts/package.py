@@ -7,7 +7,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--windows", action="store_true", help="Name the portable copy ResilienceIQ-Windows.zip")
 args = parser.parse_args()
 archive = root / ("ResilienceIQ-Windows.zip" if args.windows else "ResilienceIQ-Source.zip")
-files = ['Start.bat','Check.bat','scripts/windows.bat','WINDOWS.txt','.gitattributes','AGENTS.md','README.md','PROGRESS.md','Start.command','ResilienceIQ.html',
+files = ['Start.bat','Check.bat','scripts/windows.bat','WINDOWS.txt','.gitattributes','AGENTS.md','README.md','PROGRESS.md','ResilienceIQ.html',
          'Dockerfile','docker-compose.yml','.gitignore','.dockerignore','.env.example',
          'frontend/tsconfig.json','frontend/index.html','frontend/build.mjs','frontend/package.json']
 files.extend([
@@ -28,16 +28,13 @@ for name in files:
     if not path.is_file() or path.resolve() != path:
         raise ValueError(f"Missing file or symbolic link: {name}")
 
-launchers = ("Start.command", "scripts/check.sh")
 with ZipFile(archive, "w", ZIP_DEFLATED) as z:
     for name in sorted(files):
-        # Preserve executable bits for teammates extracting a Windows-built ZIP on macOS.
         info = ZipInfo.from_file(root / name, "ResilienceIQ/" + name)
         info.create_system = 3
-        info.external_attr = (0o100755 if name in launchers else 0o100644) << 16
+        info.external_attr = (0o100755 if name == "scripts/check.sh" else 0o100644) << 16
         z.writestr(info, (root / name).read_bytes(), compress_type=ZIP_DEFLATED)
 with ZipFile(archive) as z:
     assert z.testzip() is None
-    for name in launchers:
-        assert z.getinfo("ResilienceIQ/" + name).external_attr >> 16 & 0o100
+    assert z.getinfo("ResilienceIQ/scripts/check.sh").external_attr >> 16 & 0o100
     print(archive.name, len(z.namelist()), "files archived and checked.")

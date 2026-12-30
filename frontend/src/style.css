@@ -14,12 +14,9 @@
   font:
     14px/1.45 "Segoe UI",
     Roboto,
-    -apple-system,
-    BlinkMacSystemFont,
     Arial,
     sans-serif;
   font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
 }
 * {
   box-sizing: border-box;
