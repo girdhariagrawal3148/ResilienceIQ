@@ -1,0 +1,54 @@
+ResilienceIQ | Windows quick start
+=================================
+
+1. Right-click the ZIP and select Extract All. Open the extracted ResilienceIQ
+   folder in a writable, private location under your Windows user profile.
+   Avoid a shared or cloud-synced folder. Keep the files together.
+
+2. Launch the website through Start.bat. Opening the HTML file directly only
+   shows launch instructions and cannot read account or process data.
+
+3. To run the full local app, install Python for Windows if needed.
+   https://www.python.org/downloads/windows/
+   The reference build uses Python 3.15. The launcher accepts Python 3.11+.
+   Enable the Python launcher or add Python to PATH during installation.
+
+4. Start MongoDB on 127.0.0.1 port 27017. See docs/MONGODB.md for
+   setup, database selection and the connection health check.
+   Double-click Start.bat. On the first run, it creates .venv and uses pip
+   to install the packages in backend\requirements.txt. This needs internet.
+   Leave the console open and use the browser tab that opens. If needed,
+   open http://127.0.0.1:8766/ on this PC.
+
+5. Sign in using a private client account or create one. Admin approves new
+   accounts in Client management. The local admin username is admin and the
+   generated password is in .runtime/admin.txt. The default local client ID is
+   client and its password is in .runtime/user.txt. Keep these files private.
+   Under Connection, enter your UiPath organization, tenant and read-only
+   access token for RobotLogs and Jobs. Releases access enables discovery.
+   Add a Gemini API key only if you want to request explanations.
+   Open Log tracking and select your folder and process. Start live tracking.
+   Open Business resilience for graph and recovery workflows. See docs/RESILIENCE.md.
+   Use Process monitor and Action center to review evidence. See docs/monitor.md.
+   The app keeps local job keys, decisions and masked event summaries.
+
+6. To stop the server, press Ctrl+C in its console. Answer Y if Windows asks
+   to terminate the batch job. Double-click Start.bat again to restart.
+
+Developing on Windows
+---------------------
+
+Open the entire extracted folder in your editor, for example VS Code.
+Use .venv\Scripts\python.exe as the Python interpreter after the first run.
+
+- Python code is in backend. Restart Start.bat after backend changes.
+- React and TypeScript are in frontend\src. Keep ResilienceIQ.html generated.
+- For UI work or full checks install Node.js 24 with npm from https://nodejs.org/
+  and double-click Check.bat. It installs missing frontend packages on the
+  first run, rebuilds the HTML and runs the Python and Node test suites.
+  Refresh the browser after a successful build. Check.bat also works before
+  the first app launch. Node.js is optional when just running the app.
+- For quick UI edits, from a Command Prompt in the project root, run
+  npm.cmd --prefix frontend run build
+- If package.json changed, run npm.cmd --prefix frontend install first.
+- Never share runtime files, credentials, logs or local databases.

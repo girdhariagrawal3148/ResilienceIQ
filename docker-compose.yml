@@ -1,0 +1,28 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    command: ["mongod", "--bind_ip", "127.0.0.1"]
+    volumes:
+      - database:/data/db
+    ports:
+      - "127.0.0.1:8765:8765"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  resilienceiq:
+    build: .
+    network_mode: service:mongodb
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      - workspace:/state
+    environment:
+      RIQ_OUTCOME_SECRET: ${RIQ_OUTCOME_SECRET:-}
+      RIQ_USER_PASSWORD: ${RIQ_USER_PASSWORD:?Define RIQ_USER_PASSWORD in .env}
+      RIQ_ADMIN_PASSWORD: ${RIQ_ADMIN_PASSWORD:?Define RIQ_ADMIN_PASSWORD in .env}
+volumes:
+  database:
+  workspace:

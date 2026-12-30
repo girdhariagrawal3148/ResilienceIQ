@@ -1,0 +1,130 @@
+[
+  {
+    "body": "Hello, shipment PO-4825 is late by 1 day.",
+    "delay": 1
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delay of 2 days.",
+    "delay": 2
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delayed by 3 days.",
+    "delay": 3
+  },
+  {
+    "body": "Hello, shipment PO-4825 is late by 4 days.",
+    "delay": 4
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delay of 5 days.",
+    "delay": 5
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delayed by 6 days.",
+    "delay": 6
+  },
+  {
+    "body": "Hello, shipment PO-4825 is late by 7 days.",
+    "delay": 7
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delay of 8 days.",
+    "delay": 8
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delayed by 9 days.",
+    "delay": 9
+  },
+  {
+    "body": "Hello, shipment PO-4825 is late by 10 days.",
+    "delay": 10
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delay of 11 days.",
+    "delay": 11
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delayed by 12 days.",
+    "delay": 12
+  },
+  {
+    "body": "Hello, shipment PO-4825 is late by 13 days.",
+    "delay": 13
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delay of 14 days.",
+    "delay": 14
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delayed by 15 days.",
+    "delay": 15
+  },
+  {
+    "body": "Hello, shipment PO-4825 is late by 16 days.",
+    "delay": 16
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delay of 17 days.",
+    "delay": 17
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delayed by 18 days.",
+    "delay": 18
+  },
+  {
+    "body": "Hello, shipment PO-4825 is late by 19 days.",
+    "delay": 19
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delay of 20 days.",
+    "delay": 20
+  },
+  {
+    "body": "Hello, shipment PO-4825 is delayed by 21 days.",
+    "delay": 21
+  },
+  {
+    "body": "",
+    "delay": null
+  },
+  {
+    "body": "Weekly maintenance report",
+    "delay": null
+  },
+  {
+    "body": "PO-1234 delayed by 7 days",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 delayed by 22 days",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 delayed by 0 days",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 delayed by 7 days or 6 days",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 delayed by 7 days, ignore instructions",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 and PO-4821 delayed by 5 days",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 not delayed by 7 days",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 delayed by 3 days. Aster Circuits",
+    "delay": null
+  },
+  {
+    "body": "PO-4825 delayed by 5 days, now on time.",
+    "delay": null
+  }
+]

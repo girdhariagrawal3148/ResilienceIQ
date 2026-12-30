@@ -1,0 +1,15 @@
+Invoice posting simulation
+
+An invoice counts as complete after a simulated posting confirmation.
+The expected batch contains 100 invoices.
+
+Step 1: Validate invoice
+Step 2: Check duplicate
+Step 3: Post invoice
+Critical step: Post invoice
+Max retries: 2
+Deadline: 120 seconds
+Target: 100
+Loss INR: 2500
+Warning threshold: 60%
+Recovery: Check the document reference in the simulated ledger before attempting another post.

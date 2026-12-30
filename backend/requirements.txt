@@ -1,0 +1,8 @@
+fastapi==0.168.0
+pydantic==2.14.4
+uvicorn==0.56.0
+httpx==0.28.1
+websockets==15.0.1
+pypdf==7.4.0
+pymongo==4.20.3
+dnspython==2.9.2

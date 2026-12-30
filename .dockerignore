@@ -1,0 +1,13 @@
+*
+!backend/
+!backend/*.py
+!backend/requirements.txt
+!data/
+!data/synthetic/
+!data/synthetic/orders.json
+!data/emails/
+!data/emails/seed.json
+!ResilienceIQ.html
+backend/tests/
+**/__pycache__/
+data/ground_truth/

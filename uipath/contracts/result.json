@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "Instruction": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "pattern": "^[a-f0-9]{24}$",
+          "title": "Approval",
+          "type": "string"
+        },
+        "purchaseOrder": {
+          "pattern": "^PO-[0-9]{4,8}$",
+          "title": "Purchaseorder",
+          "type": "string"
+        },
+        "customerOrder": {
+          "pattern": "^SO-[0-9]{4,8}$",
+          "title": "Customerorder",
+          "type": "string"
+        },
+        "strategy": {
+          "enum": [
+            "No intervention",
+            "Expedite shipment",
+            "Alternate supplier",
+            "Reallocate stock",
+            "Reschedule production",
+            "Expedite + reschedule"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        },
+        "maxCostINR": {
+          "maximum": 10000000,
+          "minimum": 0,
+          "title": "Maxcostinr",
+          "type": "integer"
+        },
+        "quantity": {
+          "maximum": 10000000,
+          "minimum": 0,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "approval",
+        "purchaseOrder",
+        "customerOrder",
+        "strategy",
+        "maxCostINR",
+        "quantity"
+      ],
+      "title": "Instruction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "job": {
+      "pattern": "^JOB-[a-f0-9]{16}$",
+      "title": "Job",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "mode": {
+      "const": "simulation",
+      "title": "Mode",
+      "type": "string"
+    },
+    "completed": {
+      "title": "Completed",
+      "type": "string"
+    },
+    "instruction": {
+      "$ref": "#/$defs/Instruction"
+    }
+  },
+  "required": [
+    "job",
+    "status",
+    "mode",
+    "completed",
+    "instruction"
+  ],
+  "title": "Result",
+  "type": "object"
+}

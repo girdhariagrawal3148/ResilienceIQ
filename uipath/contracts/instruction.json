@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "approval": {
+      "pattern": "^[a-f0-9]{24}$",
+      "title": "Approval",
+      "type": "string"
+    },
+    "purchaseOrder": {
+      "pattern": "^PO-[0-9]{4,8}$",
+      "title": "Purchaseorder",
+      "type": "string"
+    },
+    "customerOrder": {
+      "pattern": "^SO-[0-9]{4,8}$",
+      "title": "Customerorder",
+      "type": "string"
+    },
+    "strategy": {
+      "enum": [
+        "No intervention",
+        "Expedite shipment",
+        "Alternate supplier",
+        "Reallocate stock",
+        "Reschedule production",
+        "Expedite + reschedule"
+      ],
+      "title": "Strategy",
+      "type": "string"
+    },
+    "maxCostINR": {
+      "maximum": 10000000,
+      "minimum": 0,
+      "title": "Maxcostinr",
+      "type": "integer"
+    },
+    "quantity": {
+      "maximum": 10000000,
+      "minimum": 0,
+      "title": "Quantity",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "approval",
+    "purchaseOrder",
+    "customerOrder",
+    "strategy",
+    "maxCostINR",
+    "quantity"
+  ],
+  "title": "Instruction",
+  "type": "object"
+}

@@ -1,0 +1,2 @@
+po,vendor,part,customer,order,qty,stock,value,rate,cap,buffer,fee,backup,reserve,component,batch,resource,alternate
+PO-9010,Elm Systems,DSP module,Fenwick Controls,SO-9010,100,40,10000,200,1000,1,250,400,20,CMP-9010,WO-9010,Line 10,Delta Silicon

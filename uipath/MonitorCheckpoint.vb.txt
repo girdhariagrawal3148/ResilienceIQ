@@ -1,0 +1,33 @@
+' UiPath Studio Windows project, VB Invoke Code. See docs/monitor.md for arguments.
+' Only use the loopback service and synthetic counters. Never log the key or raw data.
+If Not System.Text.RegularExpressions.Regex.IsMatch(runId, "\A[a-f0-9]{24}\z") Then
+    Throw New System.ArgumentException("Invalid monitor run ID.")
+End If
+Dim url As String = "http://127.0.0.1:8766/api/v1/runs/" & runId & "/events"
+' For richer diagnosis, add these synthetic Invoke Code inputs and include
+' the corresponding properties in the anonymous object below.
+' String activityLabel, transactionAlias, exceptionClass
+' Int32 retriesUsed, itemsPending
+' .activity = activityLabel, .transaction = transactionAlias,
+' .exceptionType = exceptionClass, .retry = retriesUsed, .pending = itemsPending,
+' Omit fields that the robot cannot measure. Never substitute zero for unknown.
+Dim payload As String = System.Text.Json.JsonSerializer.Serialize(
+    New With { .seq = sequenceNumber, .elapsed = elapsedSeconds,
+               .output = validCount, .rejected = rejectedCount,
+               .level = logLevel, .message = syntheticMessage, .state = runState })
+Using handler As New System.Net.Http.HttpClientHandler()
+    handler.UseProxy = False
+    handler.AllowAutoRedirect = False
+    Using client As New System.Net.Http.HttpClient(handler)
+        client.Timeout = System.TimeSpan.FromSeconds(5)
+        client.DefaultRequestHeaders.Add("X-Run-Key", runKey)
+        Using content As New System.Net.Http.StringContent(payload, System.Text.Encoding.UTF8, "application/json")
+            Using reply As System.Net.Http.HttpResponseMessage = client.PostAsync(url, content).GetAwaiter().GetResult()
+                reply.EnsureSuccessStatusCode()
+                Using doc As System.Text.Json.JsonDocument = System.Text.Json.JsonDocument.Parse(reply.Content.ReadAsStringAsync().GetAwaiter().GetResult())
+                    stopRequested = doc.RootElement.GetProperty("stopRequested").GetBoolean()
+                End Using
+            End Using
+        End Using
+    End Using
+End Using

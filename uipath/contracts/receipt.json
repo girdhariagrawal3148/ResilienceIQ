@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "caseId": {
+      "pattern": "^[a-f0-9]{24}$",
+      "title": "Caseid",
+      "type": "string"
+    },
+    "reference": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_./:-]{0,79}$",
+      "title": "Reference",
+      "type": "string"
+    },
+    "receipt": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_./:-]{0,79}$",
+      "title": "Receipt",
+      "type": "string"
+    },
+    "observedAt": {
+      "maxLength": 50,
+      "title": "Observedat",
+      "type": "string"
+    },
+    "paidPaise": {
+      "maximum": 1000000000000,
+      "minimum": 0,
+      "title": "Paidpaise",
+      "type": "integer"
+    },
+    "minutes": {
+      "maxProperties": 500,
+      "minProperties": 1,
+      "patternProperties": {
+        "^[A-Za-z0-9][A-Za-z0-9_./:-]{0,79}$": {
+          "maximum": 525600,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "title": "Minutes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "caseId",
+    "reference",
+    "receipt",
+    "observedAt",
+    "paidPaise",
+    "minutes"
+  ],
+  "title": "Receipt",
+  "type": "object"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "po": "PO-9010",
+    "vendor": "Elm Systems",
+    "part": "DSP module",
+    "customer": "Fenwick Controls",
+    "order": "SO-9010",
+    "qty": 100,
+    "stock": 40,
+    "value": 10000,
+    "rate": 200,
+    "cap": 1000,
+    "buffer": 1,
+    "fee": 250,
+    "backup": 400,
+    "reserve": 20,
+    "component": "CMP-9010",
+    "batch": "WO-9010",
+    "resource": "Line 10",
+    "alternate": "Delta Silicon"
+  }
+]

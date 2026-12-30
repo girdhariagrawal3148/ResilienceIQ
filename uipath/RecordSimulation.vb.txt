@@ -1,0 +1,38 @@
+' VB.NET Invoke Code body. Only writes a synthetic ledger file on the robot.
+' Inputs: in_Reference As String, in_SimulationOnly As Boolean, in_InstructionJson As String
+' Output: out_File As String
+If Not in_SimulationOnly OrElse String.IsNullOrEmpty(in_Reference) OrElse
+    Not System.Text.RegularExpressions.Regex.IsMatch(in_Reference, "\A[a-f0-9]{24}\z") Then
+    Throw New System.ArgumentException("Expected a simulation with an approval reference.")
+End If
+Dim obj As Newtonsoft.Json.Linq.JObject = Newtonsoft.Json.Linq.JObject.Parse(in_InstructionJson)
+If obj.Count <> 6 OrElse CStr(obj("approval")) <> in_Reference Then
+    Throw New System.ArgumentException("Invalid instruction reference.")
+End If
+For Each key As String In New String() {"approval", "purchaseOrder", "customerOrder", "strategy"}
+    If obj(key) Is Nothing OrElse obj(key).Type <> Newtonsoft.Json.Linq.JTokenType.String Then
+        Throw New System.ArgumentException("Missing string field.")
+    End If
+Next
+If Not System.Text.RegularExpressions.Regex.IsMatch(CStr(obj("purchaseOrder")), "\APO-[0-9]{4,8}\z") OrElse
+    Not System.Text.RegularExpressions.Regex.IsMatch(CStr(obj("customerOrder")), "\ASO-[0-9]{4,8}\z") Then
+    Throw New System.ArgumentException("Invalid order identifier.")
+End If
+Dim strategies As String() = {"No intervention", "Expedite shipment", "Alternate supplier", "Reallocate stock", "Reschedule production", "Expedite + reschedule"}
+If System.Array.IndexOf(strategies, CStr(obj("strategy"))) < 0 Then
+    Throw New System.ArgumentException("Unknown strategy.")
+End If
+For Each key As String In New String() {"quantity", "maxCostINR"}
+    If obj(key) Is Nothing OrElse obj(key).Type <> Newtonsoft.Json.Linq.JTokenType.Integer OrElse
+        CLng(obj(key)) < 0 OrElse CLng(obj(key)) > 10000000 Then
+        Throw New System.ArgumentException("Invalid quantity or cost.")
+    End If
+Next
+Dim folder As String = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData), "ResilienceIQ_Sandbox")
+System.IO.Directory.CreateDirectory(folder)
+out_File = System.IO.Path.Combine(folder, in_Reference & ".json")
+Using stream As New System.IO.FileStream(out_File, System.IO.FileMode.CreateNew, System.IO.FileAccess.Write, System.IO.FileShare.None)
+    Using writer As New System.IO.StreamWriter(stream)
+        writer.Write(in_InstructionJson)
+    End Using
+End Using
